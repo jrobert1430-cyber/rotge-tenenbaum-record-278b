@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rotgé &amp; Tenenbaum (arXiv:2602.02349) — Lean 4.36.0 Record Counterexamples</title>
+  <meta name="description" content="Standalone, zero-dependency Lean 4.36.0 kernel-verified world-record counterexamples to minimal-surface box uniqueness in k = 3 (N3 = 278,129,550,930) and k = 4 (N4 = 1,813,682,801,614,530).">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --danger: #f87171;
+      --ok: #4ade80;
+      --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+      line-height: 1.2;
+      margin: 0 0 14px;
+      color: #f8fafc;
+    }
+    h2 {
+      font-size: 1.25rem;
+      margin: 36px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: #f8fafc;
+    }
+    p, li { color: var(--text); }
+    .lead {
+      font-size: 1.05rem;
+      color: #cbd5e1;
+      margin-bottom: 20px;
+    }
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--ok);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin: 22px 0;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin: 22px 0;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .stat .k { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat .v { font-size: 1.4rem; font-weight: 700; margin-top: 4px; color: #f8fafc; font-variant-numeric: tabular-nums; }
+    .stat .v.bad { color: var(--danger); }
+    .stat .v.good { color: var(--ok); }
+    .stat .v.accent { color: var(--accent); }
+    .stat .v.purple { color: var(--purple); }
+    .stat .s { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    figure {
+      margin: 26px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    figure img { width: 100%; height: auto; display: block; border-radius: 8px; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 10px; padding: 0 4px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 24px;
+      font-size: 0.92rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { background: #172033; color: #cbd5e1; font-weight: 600; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr:last-child td { border-bottom: none; }
+    .pill-bad { color: var(--danger); font-weight: 600; }
+    .pill-good { color: var(--ok); font-weight: 600; }
+    .pill-accent { color: var(--accent); font-weight: 600; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: #1e293b;
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #e2e8f0;
+    }
+    pre {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      overflow-x: auto;
+    }
+    pre code { background: none; padding: 0; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 24px; }
+    .btn {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+    }
+    .btn:hover { background: #263449; text-decoration: none; }
+    footer {
+      margin-top: 48px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Standalone Lean 4.36.0 Kernel-Verified Disproof</div>
+  <h1>Rotgé &amp; Tenenbaum (<code>arXiv:2602.02349</code>) Record Counterexamples</h1>
+  <p class="lead">Zero-dependency formal disproofs of <code>Arxiv.«2602.02349».minimum_surface_box_unique</code> in dimensions <code>k = 3</code> and <code>k = 4</code> — verified from first principles with zero <code>sorry</code> and zero <code>native_decide</code>.</p>
+
+  <div class="links">
+    <a class="btn" href="https://github.com/jrobert1430-cyber/rotge-tenenbaum-record-278b">GitHub Repository</a>
+    <a class="btn" href="https://github.com/jrobert1430-cyber/rotge-tenenbaum-record-278b/blob/main/RotgeTenenbaumRecord278B.lean">RotgeTenenbaumRecord278B.lean</a>
+    <a class="btn" href="https://github.com/jrobert1430-cyber/rotge-tenenbaum-record-278b/blob/main/verify.py">verify.py</a>
+    <a class="btn" href="https://arxiv.org/abs/2602.02349">arXiv:2602.02349</a>
+  </div>
+
+  <div class="callout">
+    <strong>Plain-English Bottom Line:</strong> Can two distinct integer boxes of the same volume $N$ tie for the exact smallest surface area? <strong>Yes.</strong> At volume <code>N3 = 278,129,550,930</code> (<code>k = 3</code>), the boxes <code>(5555, 6699, 7474)</code> and <code>(5858, 6105, 7777)</code> tie at global minimum half-surface <code>HS3 = 128,799,341</code> — <strong>7.87 × 10⁸× smaller</strong> than DOI-59 (<code>2.19e20</code>) and <strong>1.266 × 10¹⁸× smaller</strong> than PR <code>#8687</code> (<code>3.52e29</code>). Lifting by prime <code>6521</code> gives a <code>k = 4</code> record at <code>N4 = 1,813,682,801,614,530</code> (<strong>7.27 × 10¹¹× smaller</strong> than prior <code>1.32e27</code>).
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="k">k = 3 Record Volume (N₃)</div>
+      <div class="v good">278,129,550,930</div>
+      <div class="s">7.87×10⁸× &lt; DOI-59 · 1.266×10¹⁸× &lt; PR #8687</div>
+    </div>
+    <div class="stat">
+      <div class="k">k = 4 Record Volume (N₄)</div>
+      <div class="v accent">1.8137 × 10¹⁵</div>
+      <div class="s">6521 · N₃ · 7.27×10¹¹× &lt; prior 1.32×10²⁷</div>
+    </div>
+    <div class="stat">
+      <div class="k">Global Min Half-Surface</div>
+      <div class="v purple">128,799,341</div>
+      <div class="s">k = 3 (HS₃) · k = 4 HS₄ = 1,118,030,053,591</div>
+    </div>
+    <div class="stat">
+      <div class="k">Lean 4.36.0 Kernel</div>
+      <div class="v good">0 sorry</div>
+      <div class="s">0 native_decide · standard axioms only</div>
+    </div>
+  </div>
+
+  <figure>
+    <img src="overview.svg" alt="Overview of Rotgé and Tenenbaum k=3 and k=4 record counterexamples, refinement matrix M, and Lean 4.36.0 proof architecture">
+    <figcaption><strong>Left:</strong> Log₁₀ volume comparison showing orders-of-magnitude reductions over prior benchmarks in both <code>k = 3</code> and <code>k = 4</code>. <strong>Right:</strong> The <code>3×3</code> refinement matrix <code>M</code> whose row and column products generate the tied <code>k = 3</code> global minimizers, lifted by prime <code>6521</code> to <code>k = 4</code>. <strong>Bottom:</strong> Zero-dependency Lean 4.36.0 kernel verification pipeline.</figcaption>
+  </figure>
+
+  <h2>1. Quantitative Record Summary</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Metric</th>
+        <th>Dimension <code>k = 3</code></th>
+        <th>Dimension <code>k = 4</code></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Volume</strong></td>
+        <td><code>278,129,550,930</code><br><code>2 · 3 · 5 · 7 · 11² · 29 · 37 · 101²</code></td>
+        <td><code>1,813,682,801,614,530</code><br><code>6521 · N₃</code></td>
+      </tr>
+      <tr>
+        <td><strong>Prior Benchmark(s)</strong></td>
+        <td>DOI-59: <code>2.19 × 10²⁰</code><br>PR <code>#8687</code>: <code>3.52 × 10²⁹</code></td>
+        <td>Hop 2 prior: <code>1.32 × 10²⁷</code></td>
+      </tr>
+      <tr>
+        <td><strong>Volume Reduction</strong></td>
+        <td class="pill-good">7.87 × 10⁸× (vs. DOI-59)<br>1.266 × 10¹⁸× (vs. PR #8687)</td>
+        <td class="pill-accent">7.27 × 10¹¹× (vs. 1.32 × 10²⁷)</td>
+      </tr>
+      <tr>
+        <td><strong>Divisors / Admissible Boxes</strong></td>
+        <td><code>576</code> divisors · <code>4,376</code> boxes</td>
+        <td><code>1,152</code> divisors · <code>68,779</code> 4-boxes</td>
+      </tr>
+      <tr>
+        <td><strong>Tied Global Minimizers</strong></td>
+        <td><code>(5555, 6699, 7474)</code><br><code>(5858, 6105, 7777)</code></td>
+        <td><code>(5555, 6521, 6699, 7474)</code><br><code>(5858, 6105, 6521, 7777)</code></td>
+      </tr>
+      <tr>
+        <td><strong>Global Min Half-Surface</strong></td>
+        <td><code>S₃ = 128,799,341</code></td>
+        <td><code>S₄ = 1,118,030,053,591</code></td>
+      </tr>
+      <tr>
+        <td><strong>Lean 4 Theorem</strong></td>
+        <td><code>disproof_rotge_tenenbaum_k3_record</code></td>
+        <td><code>disproof_rotge_tenenbaum_k4_record</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2. Refinement Matrix &amp; Proof Architecture</h2>
+  <p>The <code>k = 3</code> tie originates from the <code>3×3</code> refinement matrix <code>M</code>, whose row products yield <code>(5555, 7474, 6699)</code> and column products yield <code>(5858, 7777, 6105)</code>:</p>
+  <pre><code>M = [ 101   11    5 ]   → rows:    5555, 7474, 6699  → sorted (5555, 6699, 7474)
+    [   2  101   37 ]   → columns: 5858, 7777, 6105  → sorted (5858, 6105, 7777)
+    [  29    7   33 ]</code></pre>
+  <table>
+    <thead>
+      <tr>
+        <th>Lean Declaration</th>
+        <th>Role in Kernel Proof (<code>RotgeTenenbaumRecord278B.lean</code>)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>prime_of_isPrimeBound</code>, <code>p2..p101</code>, <code>p6521</code></td>
+        <td>Trial-division primality certificates checked via <code>by decide</code> (<code>bound := 81</code> for <code>6521</code>).</td>
+      </tr>
+      <tr>
+        <td><code>dvd_N3_mem_allDivsN3</code></td>
+        <td>Proves every divisor of <code>N₃</code> lies in the <code>576</code>-element list <code>allDivsN3</code>.</td>
+      </tr>
+      <tr>
+        <td><code>checkAllBoxes3_true</code>, <code>lower_bound_all_boxes3</code></td>
+        <td>Kernel-decides <code>HS₃ ≤ halfSurface3 x y z</code> across all <code>(x, y, z)</code> with <code>x³ ≤ N₃</code> and <code>y² ≤ N₃</code>.</td>
+      </tr>
+      <tr>
+        <td><code>am_gm3</code></td>
+        <td>Pure-<code>Nat</code> 3-variable AM-GM inequality: <code>27 · x · y · z ≤ (x + y + z)³</code>.</td>
+      </tr>
+      <tr>
+        <td><code>lower_bound_4_with_prime_factor</code>, <code>lower_bound_all_boxes4</code></td>
+        <td>Splits <code>6521 ∣ w ∨ 6521 ∣ x ∨ 6521 ∣ y ∨ 6521 ∣ z</code>; reduces <code>m = 1</code> to <code>lower_bound_unsorted3</code> (<code>HS₄ = N₃ + 6521 · HS₃</code>) and bounds <code>m = 2</code> and <code>m ≥ 3</code> analytically via <code>am_gm3</code>.</td>
+      </tr>
+      <tr>
+        <td><code>disproof_rotge_tenenbaum_k3_record</code>, <code>disproof_rotge_tenenbaum_k4_record</code></td>
+        <td>Formal witnesses establishing <code>¬ UniqueMinBox3</code> and <code>¬ UniqueMinBox4</code> using only <code>[propext, Classical.choice, Quot.sound]</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>3. Assumptions, Verification &amp; How to Challenge / Reproduce</h2>
+  <ul>
+    <li><strong>Formal Specification Alignment:</strong> <code>IsAdmissible3 n a b c</code> requires <code>0 &lt; a ≤ b ≤ c</code> and <code>a * b * c = n</code> with <code>halfSurface3 a b c = a*b + b*c + c*a</code>; <code>IsAdmissible4 n w x y z</code> requires <code>0 &lt; w ≤ x ≤ y ≤ z</code> and <code>w * x * y * z = n</code> with <code>halfSurface4 a b c d = a*b*c + a*b*d + a*c*d + b*c*d</code>.</li>
+    <li><strong>Zero-Trust Axioms:</strong> Zero Mathlib imports, zero <code>sorry</code>, and zero <code>native_decide</code>. <code>#print axioms</code> outputs only <code>[propext, Classical.choice, Quot.sound]</code>.</li>
+    <li><strong>Scope Note:</strong> This work establishes record-low counterexamples beating prior benchmarks (<code>DOI-59</code>, <code>PR #8687</code>, <code>Hop 2</code>); it does not claim minimality across all positive integers.</li>
+    <li><strong>How to Challenge / Audit:</strong> Inspect lines <code>27–57</code> of <code>RotgeTenenbaumRecord278B.lean</code> to confirm the problem definitions match <code>Arxiv.«2602.02349».minimum_surface_box_unique</code>, then run both verifiers below.</li>
+  </ul>
+
+  <pre><code># Verify Lean 4.36.0 kernel proof and inspect #print axioms
+ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0 lean RotgeTenenbaumRecord278B.lean
+
+# Independently enumerate all 4,376 (k=3) and 68,779 (k=4) boxes in Python
+python3 verify.py
+
+# Confirm zero sorry / native_decide / custom axioms
+grep -nE "sorry|native_decide|axiom " RotgeTenenbaumRecord278B.lean</code></pre>
+
+  <footer>
+    Repository: <a href="https://github.com/jrobert1430-cyber/rotge-tenenbaum-record-278b">jrobert1430-cyber/rotge-tenenbaum-record-278b</a> · Standalone Lean 4.36.0 formalization and Python reference verifier.
+  </footer>
+</main>
+</body>
+</html>

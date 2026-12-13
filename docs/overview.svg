@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="Overview of Lean 4.36.0 verified Rotge-Tenenbaum k=3 and k=4 record counterexamples">
+  <defs>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; font-size: 18px; font-weight: 700; fill: #f8fafc; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; font-size: 12px; fill: #94a3b8; }
+      .card-hdr { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; }
+      .lbl { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; font-size: 11px; fill: #cbd5e1; }
+      .val { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10.5px; fill: #f8fafc; font-weight: 600; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10px; fill: #cbd5e1; }
+      .mat { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; font-weight: 700; fill: #f8fafc; text-anchor: middle; }
+      .node-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; font-size: 11.5px; font-weight: 700; fill: #f8fafc; }
+      .node-sub { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10px; fill: #94a3b8; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="400" fill="#0f172a"/>
+
+  <!-- Header -->
+  <text x="24" y="30" class="title">Rotgé &amp; Tenenbaum (arXiv:2602.02349) — Record Counterexamples</text>
+  <text x="24" y="50" class="subtitle">Standalone Lean 4.36.0 kernel-verified minimal-surface disproofs in k = 3 and k = 4 (0 sorry, 0 native_decide)</text>
+
+  <!-- Top-Left Card: Record Volume Reduction -->
+  <rect x="24" y="66" width="446" height="168" rx="10" fill="#1e293b" stroke="#334155"/>
+  <text x="40" y="88" class="card-hdr" fill="#38bdf8">RECORD VOLUME REDUCTION (LOG₁₀ SCALE)</text>
+
+  <!-- k=3 bars -->
+  <text x="40" y="114" class="lbl">k=3 · PR #8687</text>
+  <rect x="152" y="103" width="195" height="13" rx="3" fill="#f87171"/>
+  <text x="355" y="114" class="val">3.52×10²⁹</text>
+
+  <text x="40" y="135" class="lbl">k=3 · DOI-59</text>
+  <rect x="152" y="124" width="134" height="13" rx="3" fill="#a78bfa"/>
+  <text x="294" y="135" class="val">2.19×10²⁰</text>
+
+  <text x="40" y="156" class="lbl" font-weight="700" fill="#4ade80">k=3 · This Work</text>
+  <rect x="152" y="145" width="76" height="13" rx="3" fill="#4ade80"/>
+  <text x="236" y="156" class="val" fill="#4ade80">2.78×10¹¹ (7.87×10⁸× ↓)</text>
+
+  <line x1="40" y1="169" x2="454" y2="169" stroke="#334155" stroke-width="1"/>
+
+  <!-- k=4 bars -->
+  <text x="40" y="190" class="lbl">k=4 · Prior (Hop 2)</text>
+  <rect x="152" y="179" width="179" height="13" rx="3" fill="#f87171"/>
+  <text x="339" y="190" class="val">1.32×10²⁷</text>
+
+  <text x="40" y="211" class="lbl" font-weight="700" fill="#38bdf8">k=4 · This Work</text>
+  <rect x="152" y="200" width="101" height="13" rx="3" fill="#38bdf8"/>
+  <text x="261" y="211" class="val" fill="#38bdf8">1.81×10¹⁵ (7.27×10¹¹× ↓)</text>
+
+  <!-- Top-Right Card: Refinement Matrix & Minimizers -->
+  <rect x="490" y="66" width="446" height="168" rx="10" fill="#1e293b" stroke="#334155"/>
+  <text x="506" y="88" class="card-hdr" fill="#a78bfa">3×3 REFINEMENT MATRIX M &amp; TIED MINIMIZERS</text>
+
+  <!-- Matrix Box -->
+  <rect x="506" y="102" width="152" height="90" rx="6" fill="#0f172a" stroke="#334155"/>
+  <text x="536" y="126" class="mat">101</text>
+  <text x="582" y="126" class="mat">11</text>
+  <text x="628" y="126" class="mat">5</text>
+  <text x="536" y="152" class="mat">2</text>
+  <text x="582" y="152" class="mat">101</text>
+  <text x="628" y="152" class="mat">37</text>
+  <text x="536" y="178" class="mat">29</text>
+  <text x="582" y="178" class="mat">7</text>
+  <text x="628" y="178" class="mat">33</text>
+  <text x="582" y="210" class="mono" text-anchor="middle" fill="#94a3b8">Rows → Box 1 · Cols → Box 2</text>
+
+  <!-- k=3 Box Info -->
+  <rect x="670" y="102" width="252" height="57" rx="6" fill="#0f172a" stroke="#334155"/>
+  <text x="680" y="118" class="val" fill="#4ade80">k=3 · HS₃ = 128,799,341</text>
+  <text x="680" y="134" class="mono">(5555,6699,7474) &amp; (5858,6105,7777)</text>
+  <text x="680" y="149" class="node-sub">N₃ = 278,129,550,930 · 576 divs · 4,376 boxes</text>
+
+  <!-- k=4 Box Info -->
+  <rect x="670" y="165" width="252" height="57" rx="6" fill="#0f172a" stroke="#334155"/>
+  <text x="680" y="181" class="val" fill="#38bdf8">k=4 · HS₄ = 1,118,030,053,591</text>
+  <text x="680" y="197" class="mono">(5555,6521,6699,7474) &amp; (5858,6105,6521,7777)</text>
+  <text x="680" y="212" class="node-sub">N₄ = 6521·N₃ · 1,152 divs · 68,779 boxes</text>
+
+  <!-- Bottom Card: Lean 4.36.0 Kernel Proof Architecture -->
+  <rect x="24" y="248" width="912" height="132" rx="10" fill="#1e293b" stroke="#334155"/>
+  <text x="40" y="270" class="card-hdr" fill="#4ade80">LEAN 4.36.0 KERNEL PROOF ARCHITECTURE (RotgeTenenbaumRecord278B.lean)</text>
+
+  <!-- Node 1 -->
+  <rect x="40" y="284" width="200" height="80" rx="8" fill="#0f172a" stroke="#334155"/>
+  <text x="52" y="304" class="node-title" fill="#38bdf8">1. Prime Certificates</text>
+  <text x="52" y="322" class="node-sub">isPrimeBound (by decide)</text>
+  <text x="52" y="338" class="node-sub">p2..p101 + p6521 (bound 81)</text>
+  <text x="52" y="354" class="node-sub">dvd_N3_mem_allDivsN3</text>
+
+  <!-- Arrow 1->2 -->
+  <line x1="244" y1="324" x2="258" y2="324" stroke="#64748b" stroke-width="2"/>
+  <polygon points="258,319 264,324 258,329" fill="#64748b"/>
+
+  <!-- Node 2 -->
+  <rect x="266" y="284" width="200" height="80" rx="8" fill="#0f172a" stroke="#334155"/>
+  <text x="278" y="304" class="node-title" fill="#4ade80">2. k=3 Exhaustive Check</text>
+  <text x="278" y="322" class="node-sub">allDivsN3 (576 divisors)</text>
+  <text x="278" y="338" class="node-sub">checkAllBoxes3_true (decide)</text>
+  <text x="278" y="354" class="node-sub">→ ¬ UniqueMinBox3</text>
+
+  <!-- Arrow 2->3 -->
+  <line x1="470" y1="324" x2="484" y2="324" stroke="#64748b" stroke-width="2"/>
+  <polygon points="484,319 490,324 484,329" fill="#64748b"/>
+
+  <!-- Node 3 -->
+  <rect x="492" y="284" width="200" height="80" rx="8" fill="#0f172a" stroke="#334155"/>
+  <text x="504" y="304" class="node-title" fill="#a78bfa">3. k=4 Split + AM-GM</text>
+  <text x="504" y="322" class="node-sub">6521 ∣ w ∨ x ∨ y ∨ z</text>
+  <text x="504" y="338" class="node-sub">m=1→HS₃ · m≥2→am_gm3</text>
+  <text x="504" y="354" class="node-sub">→ ¬ UniqueMinBox4</text>
+
+  <!-- Arrow 3->4 -->
+  <line x1="696" y1="324" x2="710" y2="324" stroke="#64748b" stroke-width="2"/>
+  <polygon points="710,319 716,324 710,329" fill="#64748b"/>
+
+  <!-- Node 4 -->
+  <rect x="718" y="284" width="202" height="80" rx="8" fill="#0f172a" stroke="#334155"/>
+  <text x="730" y="304" class="node-title" fill="#f8fafc">4. Zero-Trust Audit</text>
+  <text x="730" y="322" class="node-sub">0 sorry · 0 native_decide</text>
+  <text x="730" y="338" class="node-sub">[propext, Classical.choice,</text>
+  <text x="730" y="354" class="node-sub">Quot.sound] + verify.py</text>
+</svg>
